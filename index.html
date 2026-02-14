@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <title>Bura bax gijd.</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@400;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(180deg, #f9f9f9, #cce6ff);
+      color: #003366;
+      text-align: center;
+      overflow: hidden;
+    }
+    .background {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 30%, #ffffff, transparent),
+                  radial-gradient(circle at 80% 70%, #99ccff, transparent);
+      animation: moveBg 10s infinite alternate;
+      z-index: -1;
+    }
+    @keyframes moveBg {
+      from { transform: translateY(0); }
+      to { transform: translateY(-20px); }
+    }
+    .page {
+      display: none;
+      min-height: 100vh;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .active { display: flex; }
+    h1 {
+      margin: 20px;
+      font-family: 'Pacifico', cursive;
+      font-size: 36px;
+      color: #003366;
+    }
+    h2 {
+      margin: 20px;
+      font-family: 'Pacifico', cursive;
+      font-size: 28px;
+      color: #0055aa;
+    }
+    p { margin: 20px; }
+    button {
+      padding: 15px 40px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      background: #003366;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Roboto', sans-serif;
+    }
+    button:hover {
+      background: #0055aa;
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(0,85,170,0.5);
+    }
+    .elements {
+      display: flex;
+      gap: 40px;
+      margin-top: 30px;
+      justify-content: center;
+    }
+    .element img {
+      width: 100px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+    .element img:hover { transform: scale(1.1); }
+    .friend {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 150px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+    .friend.left { left: 20px; }
+    .friend.right { right: 20px; }
+    .question {
+      font-size: 28px;
+      margin-top: 20px;
+      animation: shake 1s infinite;
+      font-family: 'Roboto', sans-serif;
+    }
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+    /* Roket fişəng */
+    .rocket {
+      position: absolute;
+      bottom: 0;
+      width: 4px;
+      height: 20px;
+      background: #003366;
+      animation: rise 1.5s ease-out forwards;
+    }
+    .explosion {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #66ccff;
+      opacity: 0;
+      animation: explode 1s ease-out forwards;
+    }
+    @keyframes rise {
+      0% { bottom: 0; opacity: 1; }
+      100% { bottom: 70%; opacity: 1; }
+    }
+    @keyframes explode {
+      0% { transform: scale(0.5); opacity: 1; }
+      100% { transform: scale(5); opacity: 0; }
+    }
+    /* Xüsusi fontlu mesajlar */
+    .special {
+      font-family: 'Dancing Script', cursive;
+      font-size: 24px;
+      color: #0055aa;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="background"></div>
+
+  <!-- Giriş səhifəsi -->
+  <div id="page1" class="page active">
+    <h1>Davam etmək ucun bas gotes</h1>
+    <button onclick="goToPage2()">Davam et</button>
+  </div>
+
+  <!-- İkinci səhifə -->
+  <div id="page2" class="page">
+    <h2>Sən mis və ya tellurium deyilsən</h2>
+    <div class="question">Niyə ❓</div>
+    <button onclick="showWhy()">Why</button>
+    <div id="whySection" style="display:none;">
+      <div class="elements">
+        <div class="element"><img src="cu.png" alt="Cuprum"></div>
+        <div class="element"><img src="te.png" alt="Tellurium"></div>
+      </div>
+      <p class="special">Sen cutesan</p>
+      <p class="special">Məni bağışla, qədəş</p>
+      <img src="31.png" class="friend left" alt="Dostum 1">
+      <img src="69.png" class="friend right" alt="Dostum 2">
+      <p style="margin-top:40px; font-size:20px; color:#003366;">
+        Bəs deyirdin dostuna halallıq verirdi❓ Barışdınsa mesaj at, qədeş.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function goToPage2() {
+      document.getElementById('page1').classList.remove('active');
+      document.getElementById('page2').classList.add('active');
+    }
+    function showWhy() {
+      document.getElementById('whySection').style.display = 'block';
+      launchRockets();
+    }
+    function launchRockets() {
+      for (let i = 0; i < 5; i++) {
+        let rocket = document.createElement('div');
+        rocket.className = 'rocket';
+        rocket.style.left = (Math.random() * window.innerWidth) + 'px';
+        document.body.appendChild(rocket);
+
+        setTimeout(() => {
+          let explosion = document.createElement('div');
+          explosion.className = 'explosion';
+          explosion.style.left = rocket.style.left;
+          explosion.style.bottom = '70%';
+          document.body.appendChild(explosion);
+          setTimeout(() => explosion.remove(), 1000);
+          rocket.remove();
+        }, 1500);
+      }
+    }
+  </script>
+
+</body>
+</html>
